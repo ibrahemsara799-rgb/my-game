@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخلية الحية: رحلة الكابتن ميكرو</title>
+<script async src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+.flex{display:flex}.grid{display:grid}.grid-cols-2{grid-template-columns:1fr 1fr}.flex-col{flex-direction:column}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.mt-2{margin-top:.5rem}.text-center{text-align:center}
+:root{--bg1:#e8f6ff;--bg2:#e9ffe9;--card:#ffffffe6;--text:#12303a;--muted:#47636d;--accent:#0f9d8a;--accent2:#ff8a3d;--good:#19a35a;--bad:#e0453a;--border:#12303a30;--board:#f7fcff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b1a2a;--bg2:#13233a;--card:#14263be6;--text:#eaf6f8;--muted:#a9c0cc;--accent:#2ee6c5;--accent2:#ffa45c;--good:#3ddc84;--bad:#ff6b5e;--border:#ffffff30;--board:#0f2033}}
+:root[data-theme="dark"]{--bg1:#0b1a2a;--bg2:#13233a;--card:#14263be6;--text:#eaf6f8;--muted:#a9c0cc;--accent:#2ee6c5;--accent2:#ffa45c;--good:#3ddc84;--bad:#ff6b5e;--border:#ffffff30;--board:#0f2033}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;background-color:var(--bg1);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10}
+.screen{display:none;max-width:560px;margin:0 auto;padding:16px 14px 28px;flex-direction:column;gap:12px;position:relative;z-index:1}
+.screen.active{display:flex;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px}
+.screen h1{font-size:1.9rem;font-weight:800;text-align:center;margin:0}
+.screen h2{font-size:1.2rem;font-weight:800;margin:0 0 4px}
+.screen p{margin:.25em 0;line-height:1.8;color:var(--muted)}
+.btn{position:relative;overflow:hidden;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:16px;padding:13px 24px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#19c3a3,#2b7bd8 60%,#6a4bd8);box-shadow:0 6px 0 #1b3f8f,0 12px 22px #0004;transition:transform .15s,box-shadow .15s,filter .2s;text-shadow:0 1px 2px #0005;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);transition:left .5s}
+.btn:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 9px 0 #1b3f8f,0 16px 26px #0005}
+.btn:hover::after{left:130%}
+.btn:active:not(:disabled),.btn.on{transform:translateY(4px);box-shadow:0 2px 0 #1b3f8f,0 4px 8px #0004}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+.btn.alt{background:linear-gradient(135deg,#ffb347,#ff6a3d 60%,#e0453a);box-shadow:0 6px 0 #a3321f,0 12px 22px #0004}
+.btn.alt:hover:not(:disabled){box-shadow:0 9px 0 #a3321f,0 16px 26px #0005}
+.btn.alt:active:not(:disabled){box-shadow:0 2px 0 #a3321f,0 4px 8px #0004}
+.opt{transition:transform .15s,border-color .2s}.opt:hover:not(:disabled){transform:translateX(-5px)}
+.avatar{width:68px;height:78px}.avatar img,.fig img{width:100%;height:100%;object-fit:contain;display:block}
+.pop{position:fixed;z-index:200;transform:translate(-50%,0);font-weight:800;font-size:2rem;color:#ffc83d;text-shadow:0 2px 6px #000a;pointer-events:none;animation:rise 1.4s forwards}
+@keyframes rise{to{transform:translate(-50%,-90px) scale(1.4);opacity:0}}
+.spk{position:fixed;z-index:200;pointer-events:none;animation:fly .8s forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.bump{animation:bump .5s}@keyframes bump{50%{transform:scale(1.35);background:#ffc83d55}}
+.hint{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:#0008}
+.hint.show{display:flex;animation:fadeIn .25s}@keyframes fadeIn{from{opacity:0}}
+.hint-in{width:min(94vw,440px);border-radius:24px;padding:16px;border:4px solid transparent;background:linear-gradient(var(--bg1),var(--bg1)) padding-box,linear-gradient(135deg,#ffb347,#ff6a3d,#e0453a) border-box;box-shadow:0 18px 50px #0008;animation:popIn .45s cubic-bezier(.2,1.4,.4,1)}
+.hint.info .hint-in{background:linear-gradient(var(--bg1),var(--bg1)) padding-box,linear-gradient(135deg,#19c3a3,#2b7bd8,#6a4bd8) border-box}
+@keyframes popIn{from{transform:scale(.6) translateY(30px);opacity:0}}
+.hint-row{display:flex;gap:12px;align-items:flex-start}
+.hint-bot{flex:none;width:84px;height:92px;position:relative}
+.hint-bot::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(#ffb34799,transparent 70%);animation:glowp 1s infinite}
+.hint-bot img{position:relative;width:100%;height:100%;animation:wig 1s infinite;transform-origin:50% 90%}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-4px)}}
+@keyframes glowp{50%{transform:scale(1.2);opacity:.5}}
+.hint-t{font-weight:800;font-size:1.25rem;color:var(--accent2)}
+.hint-in p{color:var(--text);margin:.3em 0;line-height:1.75}
+.hint-go{margin-top:6px;padding:8px 12px;border-radius:12px;background:#3ddc8433;border:1px dashed var(--good);font-weight:700}
+.chip.wrong{animation:cshake .55s;background:linear-gradient(135deg,#ff7b6e,#e0453a);color:#fff;box-shadow:0 0 0 3px #ff6b5e88,0 0 22px #e0453a}
+@keyframes cshake{20%{translate:-10px 0;rotate:-3deg}40%{translate:10px 0;rotate:3deg}60%{translate:-6px 0}80%{translate:6px 0}}
+.board.flash{animation:bflash .7s}@keyframes bflash{30%{box-shadow:inset 0 0 0 5px #e0453a99,0 0 30px #e0453a88;background:#e0453a18}}
+.slot.show.bad{animation:sbad .7s;border-color:var(--bad)}@keyframes sbad{30%{background:#e0453a88}}
+.slot.show.target{border-color:var(--good)!important;animation:tgt .7s infinite}
+@keyframes tgt{50%{box-shadow:0 0 0 5px #3ddc8466,0 0 26px #3ddc84;background:#3ddc8433}}
+.chip.glow{animation:cglow .7s infinite}@keyframes cglow{50%{box-shadow:0 0 0 4px #3ddc8488,0 0 22px #3ddc84;scale:1.1}}
+.avatar.alert{animation:wig .4s 3;filter:drop-shadow(0 0 10px #ff6a3d)}
+.shine{animation:shn 2.5s infinite}@keyframes shn{50%{filter:drop-shadow(0 0 18px #ffd54a) brightness(1.15)}}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-weight:800}
+.captain{display:flex;gap:10px;align-items:flex-start}
+.avatar{font-size:3rem;animation:bob 3s infinite ease-in-out;flex:none}
+@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
+.bubble{background:var(--card);border:2px solid var(--accent);border-radius:16px;border-top-right-radius:4px;padding:10px 14px;line-height:1.8;flex:1;min-height:3.2em}
+.bubble.bad{border-color:var(--bad)}
+.board{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:0 auto;background:var(--board);border:2px solid var(--border);border-radius:30px;box-shadow:inset 0 0 40px #0001}
+.slot{position:absolute;border:3px solid color-mix(in srgb,var(--c) 90%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);display:none;align-items:center;justify-content:center;transition:background .3s,transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,border-color .3s}
+.slot.big{padding:3px 8px}.slot.top{align-items:flex-start}.slot.btm{align-items:flex-end}.slot.tl{align-items:flex-start;justify-content:flex-start}
+.slot .g{display:grid;place-items:center;width:1.8em;height:1.8em;font-size:1.05rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--c),0 2px 5px #0003;opacity:.6;animation:gp 2.4s ease-in-out infinite;transition:scale .3s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.slot.lg .g{font-size:1.7rem}.slot .g.f{opacity:1;animation:none}
+@keyframes gp{50%{opacity:1;transform:scale(1.15)}}
+.slot.show{display:flex;animation:slotIn .5s backwards}@keyframes slotIn{from{opacity:0;transform:scale(.6)}}
+.slot.hover{background:color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),0 0 26px var(--c);transform:scale(1.07)}
+.slot.big.hover{transform:none}.slot.hover .g{opacity:1;scale:1.4}
+.held{box-shadow:0 0 16px var(--c)}
+.rov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#000c;border-radius:18px;text-align:center;padding:8px;color:#fff}
+.screen .rov h2{font-size:1.4rem;margin:0}.screen .rov p{font-size:.85rem;line-height:1.5;margin:0}.rov .btn{padding:10px 20px;font-size:1rem}
+.cmp td,.cmp th{padding:6px;border-bottom:1px solid var(--border)}
+.slot.on{border:3px solid var(--c);background:var(--f);box-shadow:0 0 12px var(--c);animation:pop .45s}
+.slot.big.on{animation:popb .45s}@keyframes popb{50%{filter:brightness(1.35)}}
+@keyframes pop{50%{transform:scale(1.07)}}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:10px;border:2px dashed var(--border);border-radius:16px}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-weight:800;display:inline-flex;align-items:center;gap:8px;color:#fff;text-shadow:0 1px 2px #0007;background:var(--c,#ff8a3d);background:linear-gradient(135deg,color-mix(in srgb,var(--c,#ff8a3d),#fff 30%),var(--c,#ff8a3d));border:3px solid color-mix(in srgb,var(--c,#ff8a3d),#fff 45%);border-radius:16px;padding:7px 14px 7px 9px;box-shadow:0 5px 0 color-mix(in srgb,var(--c,#ff8a3d),#000 35%),0 9px 16px #0004;position:relative;z-index:5;will-change:transform;transition:scale .2s,rotate .25s,box-shadow .2s}
+.chip .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;font-size:1.2rem;text-shadow:none;box-shadow:inset 0 0 0 3px var(--c),0 2px 4px #0003}
+.chip.drag{cursor:grabbing;z-index:50;scale:1.14;box-shadow:0 14px 0 color-mix(in srgb,var(--c,#ff8a3d),#000 35%),0 22px 30px #0006}
+.chip.back{transition:transform .5s cubic-bezier(.2,1.25,.4,1),scale .25s,rotate .35s}
+.chip.fly{transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s,scale .3s;pointer-events:none}
+.opt{font:inherit;font-weight:700;font-size:1.05rem;color:var(--text);background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;text-align:right;width:100%}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bar{height:12px;border-radius:8px;background:var(--border);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9be15d,#00e3ae);transition:width .4s}
+.medal{text-align:center;border:3px solid #ffc83d;background:linear-gradient(135deg,#fff3c4aa,#ffc83d33)}
+.stars{font-size:2rem;letter-spacing:4px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- 1) Chase + gate -->
+<section id="s-start" class="screen active" style="justify-content:center;min-height:90vh">
+  <h1>🧬 أنقذ الخلية</h1>
+  <p class="text-center" style="font-size:1.1rem">رحلة الكابتن ميكرو في عالم الخلية الحية</p>
+  <div class="flex items-end justify-center gap-3 fig" id="start-fig" style="height:120px"></div>
+  <div class="card text-center"><p>الوحش الشرير يطاردك! اهرب منه وادخل بوابة الخلية، ثم ابنِ الخلية الحية خطوة بخطوة، واجتز الاختبار لتنال الوسام.</p></div>
+  <button class="btn" id="start-btn" style="font-size:1.5rem;padding:18px">▶ ابدأ اللعب</button>
+</section>
+
+<section id="s-run" class="screen">
+  <h1>🏃 هروب الكابتن ميكرو</h1>
+  <div class="flex items-center gap-2"><span class="pill" id="hearts">❤️❤️❤️</span><div class="bar" style="flex:1"><i id="run-prog"></i></div><span class="pill">🚪</span></div>
+  <div style="position:relative">
+    <canvas id="cv" style="width:100%;border-radius:18px;border:2px solid var(--border);touch-action:none;display:block"></canvas>
+    <div class="rov" id="run-ov"><h2 id="ov-t"></h2><p id="ov-p" style="color:#eee"></p><button class="btn" id="ov-btn">ابدأ الجري ▶</button></div>
+  </div>
+  <div class="grid grid-cols-2 gap-3"><button class="btn" id="sprint-btn" style="padding:16px">🏃💨 جري سريع</button><button class="btn alt" id="jump-btn" style="padding:16px">⬆️ قفز</button></div>
+  <div class="flex items-center gap-2"><span>⚡</span><div class="bar" style="flex:1"><i id="en-bar" style="width:100%;transition:none;background:linear-gradient(90deg,#ffd54a,#ff8a3d)"></i></div></div>
+  <p style="text-align:center">اضغط «قفز» لتجاوز العقبات، وأبقِ «جري سريع» مضغوطًا لتبعد الوحش، ثم أغلق البوابة في وجهه! 🚪</p>
+</section>
+
+<!-- 2) Enter the cell -->
+<section id="s-enter" class="screen" style="justify-content:center;min-height:85vh">
+  <h1>🚪 أهلًا بك داخل الخلية!</h1>
+  <div class="captain card"><div class="avatar" data-ch="1"></div><div class="bubble" id="e-say"></div></div>
+  <div class="card"><h2>📋 مستويات البناء</h2>
+    <p>المستوى 1: النواة (مركز التحكم والوراثة)</p>
+    <p>المستوى 2: السيتوبلازم وتثبيت الميتوكوندريا (محطة الطاقة)</p>
+    <p>المستوى 3: البلاستيدات الخضراء ومصانع الغذاء (للخلية النباتية)</p>
+    <p>المستوى 4: الغشاء الخلوي والجدار الخلوي (دروع الحماية والدعم)</p>
+    <p>ثم غرفة الاختبار ووسام كبير مهندسي الخلايا 🏅</p></div>
+  <button class="btn" id="enter-go">ابدأ البناء 🧩</button>
+</section>
+
+<!-- 2) Puzzle -->
+<section id="s-puzzle" class="screen">
+  <div class="flex justify-between items-center gap-2"><span class="pill" id="stage-t">المستوى 1 / 4</span><span class="pill">⭐ <span id="score">0</span></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <h2 id="stage-name" class="text-center"></h2>
+  <div class="captain"><div class="avatar" data-ch="1"></div><div class="bubble" id="say"></div></div>
+  <div class="board" id="board"></div>
+  <div class="tray" id="tray"></div>
+  <div class="card" id="compare" style="display:none"><h2>🔍 مقارنة: الخلية النباتية والخلية الحيوانية</h2>
+    <table class="cmp" style="width:100%;text-align:center;border-collapse:collapse"><tr><th style="text-align:right">الجزء</th><th>🌿 نباتية</th><th>🐾 حيوانية</th></tr>
+    <tr><td style="text-align:right">الجدار الخلوي</td><td>✅</td><td>❌</td></tr>
+    <tr><td style="text-align:right">البلاستيدات الخضراء</td><td>✅</td><td>❌</td></tr>
+    <tr><td style="text-align:right">الغشاء الخلوي</td><td>✅</td><td>✅</td></tr>
+    <tr><td style="text-align:right">النواة</td><td>✅</td><td>✅</td></tr>
+    <tr><td style="text-align:right">الميتوكوندريا</td><td>✅</td><td>✅</td></tr>
+    <tr><td style="text-align:right">السيتوبلازم</td><td>✅</td><td>✅</td></tr></table></div>
+  <button class="btn alt" id="next-stage" style="display:none">المستوى التالي ➡️</button>
+  <button class="btn" id="to-quiz" style="display:none">ادخل غرفة الاختبار 🧪</button>
+</section>
+
+<!-- 3) Quiz -->
+<section id="s-quiz" class="screen">
+  <div class="flex justify-between items-center gap-2"><span class="pill">🧪 غرفة الاختبار</span><span class="pill" id="q-n">1 / 5</span></div>
+  <div class="captain"><div class="avatar" data-ch="1"></div><div class="bubble" id="q-say">بُنيت الخلية! الآن أثبت أنك مهندس حقيقي.</div></div>
+  <div class="card"><h2 id="q-text"></h2><div class="flex flex-col gap-2 mt-2" id="q-opts"></div></div>
+  <div class="card" id="q-fb" style="display:none;border-width:3px"><h2 id="q-fb-t"></h2><p id="q-fb-p" style="color:var(--text)"></p><button class="btn mt-2" id="q-next">التالي ➡️</button></div>
+  <div class="card text-center" id="q-fail" style="display:none"><h2>😅 أجبت عن <span id="q-got"></span> فقط!</h2><p>تحتاج إلى 3 إجابات صحيحة على الأقل. راجع معلومات الكابتن وأعد المحاولة.</p><button class="btn mt-2" id="q-retry">إعادة الاختبار</button></div>
+</section>
+
+<!-- 4) Victory -->
+<section id="s-win" class="screen" style="justify-content:center;min-height:90vh">
+  <div class="card medal"><div class="flex justify-center items-end gap-3" id="win-art"></div>
+    <h2>وسام كبير مهندسي الخلايا</h2><p>Master Cell-Engineer</p>
+    <div class="stars" id="stars"></div>
+    <h2>إجمالي النقاط: <span id="total">0</span> / 140</h2>
+    <p>التقدير: <b id="grade" style="color:var(--text)"></b></p>
+    <p>بنيتَ خلية نباتية كاملة: نواة وكروموسومات وسيتوبلازم وميتوكوندريا وغشاء وجدار وبلاستيدات!</p></div>
+  <button class="btn" id="again">العب من جديد 🔄</button>
+</section>
+
+<div class="hint" id="hint" role="dialog" aria-live="polite"><div class="hint-in">
+  <div class="hint-row"><div class="hint-bot" id="hint-bot"></div><div><div class="hint-t" id="hint-t"></div><p id="hint-p1"></p></div></div>
+  <p id="hint-p2"></p><div class="hint-go" id="hint-go"></div>
+  <button class="btn mt-2" id="hint-ok" style="width:100%">فهمت ✅</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const S={score:0,stage:0,mist:0,puz:0,qs:0};
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');scrollTo(0,0)}
+
+/* ---------- art (inline SVG characters) ---------- */
+const U=x=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);
+function heroSVG(f){
+ const L=[[[44,86,34,110],[56,86,68,106]],[[44,86,58,106],[56,86,48,110]],[[44,86,36,100],[56,86,66,98]]][f];
+ const A=[[[64,62,76,72],[38,62,28,74]],[[64,62,74,56],[38,62,30,70]],[[64,62,78,52],[38,62,26,54]]][f];
+ const seg=(a,c,w)=>`<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}" stroke="${c}" stroke-width="${w}"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path d="M36 58Q8 66 10 100Q26 86 40 84Z" fill="#e0453a"/><rect x="28" y="56" width="11" height="26" rx="5" fill="#8a96a8"/>
+<g stroke-linecap="round" fill="none">${L.map(l=>seg(l,'#2b5fd8',10)).join('')}${L.map(l=>`<circle cx="${l[2]}" cy="${l[3]}" r="6.5" fill="#fff" stroke="#c9d3e0"/>`).join('')}</g>
+<rect x="35" y="54" width="30" height="34" rx="13" fill="#ff8a3d"/><rect x="35" y="80" width="30" height="5" fill="#2b5fd8"/><circle cx="50" cy="68" r="7" fill="#fff"/><polygon points="50,62 52,66 56,66 53,69 54,73 50,71 46,73 47,69 44,66 48,66" fill="#ffc83d"/>
+<g stroke-linecap="round" fill="none">${A.map(a=>seg(a,'#ff8a3d',8)).join('')}</g>${A.map(a=>`<circle cx="${a[2]}" cy="${a[3]}" r="4.5" fill="#ffd1a6"/>`).join('')}
+<circle cx="50" cy="36" r="17" fill="#ffd1a6"/><path d="M33 33Q38 14 52 17Q66 16 67 33Q56 24 33 33Z" fill="#5a3a22"/>
+<circle cx="45" cy="38" r="2.8" fill="#222"/><circle cx="58" cy="38" r="2.8" fill="#222"/><circle cx="46" cy="37" r="1" fill="#fff"/><circle cx="59" cy="37" r="1" fill="#fff"/><path d="M46 45Q52 51 58 45" stroke="#c0392b" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="40" cy="44" r="3" fill="#ff9a9a" opacity=".7"/><circle cx="62" cy="44" r="3" fill="#ff9a9a" opacity=".7"/>
+<circle cx="50" cy="36" r="24" fill="#bfe6ff" fill-opacity=".3" stroke="#fff" stroke-width="3"/><path d="M33 26Q38 15 50 13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><rect x="36" y="56" width="28" height="5" rx="2" fill="#cfd8e3"/></svg>`}
+function monSVG(o){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M18 80Q4 40 30 28L22 6L44 22Q60 12 78 22L98 6L90 28Q116 40 102 80Q96 112 60 112Q24 112 18 80Z" fill="#6a2fb5" stroke="#3b1470" stroke-width="4"/>
+<path d="M44 20L50 4L56 20Z M64 20L70 2L76 20Z" fill="#9be15d" stroke="#3b1470" stroke-width="2"/>
+<ellipse cx="40" cy="52" rx="16" ry="14" fill="#fff3a0" stroke="#3b1470" stroke-width="3"/><ellipse cx="80" cy="52" rx="16" ry="14" fill="#fff3a0" stroke="#3b1470" stroke-width="3"/>
+<ellipse cx="42" cy="53" rx="4" ry="11" fill="#d10f1f"/><ellipse cx="78" cy="53" rx="4" ry="11" fill="#d10f1f"/>
+<path d="M20 34L56 46M100 34L64 46" stroke="#1b0a33" stroke-width="8" stroke-linecap="round"/>
+<path d="M28 82Q60 ${o?116:98} 92 82Q60 ${o?96:86} 28 82Z" fill="#1b0a33"/><path d="M36 83l6 10 6-9 6 11 6-11 6 11 6-10 6 10 6-9" fill="#fff" stroke="#fff" stroke-linejoin="round"/>
+<path d="M88 92Q92 104 86 106Q82 98 88 92Z" fill="#7be0ff"/></svg>`}
+const MENTOR=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="50" y1="14" x2="50" y2="26" stroke="#8a96a8" stroke-width="3"/><circle cx="50" cy="11" r="6" fill="#ffd54a"/>
+<circle cx="14" cy="50" r="7" fill="#1f5fd0"/><circle cx="86" cy="50" r="7" fill="#1f5fd0"/><rect x="18" y="24" width="64" height="50" rx="22" fill="#3b8cff" stroke="#1f5fd0" stroke-width="3"/><rect x="26" y="33" width="48" height="32" rx="15" fill="#eaf6ff"/>
+<circle cx="40" cy="48" r="5.5" fill="#12303a"/><circle cx="60" cy="48" r="5.5" fill="#12303a"/><circle cx="42" cy="46" r="2" fill="#fff"/><circle cx="62" cy="46" r="2" fill="#fff"/><path d="M41 57Q50 65 59 57" stroke="#12303a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="30" y="76" width="40" height="20" rx="10" fill="#fff" stroke="#9db6d6" stroke-width="2"/><circle cx="50" cy="86" r="5" fill="#19a35a"/></svg>`;
+const MEDAL=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" width="120" class="shine"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#d4900a"/></linearGradient></defs><path d="M30 0L54 54L74 54L50 0Z" fill="#e0453a"/><path d="M90 0L66 54L46 54L70 0Z" fill="#2b5fd8"/><circle cx="60" cy="92" r="46" fill="url(#g)" stroke="#b8860b" stroke-width="4"/><circle cx="60" cy="92" r="36" fill="none" stroke="#fff6c2" stroke-width="3"/><polygon points="60,62 68,84 92,84 73,98 80,122 60,108 40,122 47,98 28,84 52,84" fill="#fff6c2" stroke="#b8860b" stroke-width="2"/></svg>`;
+const heroImg=[0,1,2].map(i=>{const m=new Image();m.src=U(heroSVG(i));return m}),monImg=[0,1].map(i=>{const m=new Image();m.src=U(monSVG(i));return m});
+const img=(src,h)=>`<img src="${src}" alt="" style="height:${h}px;width:auto">`;
+function popScore(n){const e=document.createElement('div');e.className='pop';e.textContent='+'+n+' ⭐';const r=$('board').getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/3)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1500);const sp=$('score').parentElement;sp.classList.remove('bump');void sp.offsetWidth;sp.classList.add('bump')}
+function sparkle(el){const r=el.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2;for(let i=0;i<8;i++){const d=document.createElement('span');d.className='spk';d.textContent=['✨','⭐','💫'][i%3];d.style.left=x0+'px';d.style.top=y0+'px';const a=i/8*6.28;d.style.setProperty('--dx',Math.cos(a)*55+'px');d.style.setProperty('--dy',Math.sin(a)*55+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),800)}}
+
+/* sound */
+let ac;function beep(f,d=.15,t='sine',v=.12,dl=0){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const ok=()=>{beep(660,.12);beep(880,.18,'sine',.12,.1)},no=()=>beep(170,.28,'sawtooth',.1);
+
+/* ---------- 1) Chase + gate ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+const W=360,H=200,G=162,PX=112,GOAL=3400;
+cv.width=W*2;cv.height=H*2;cx.scale(2,2);
+let run={over:true},raf,col={};
+document.querySelectorAll('[data-ch]').forEach(e=>e.innerHTML=img(U(MENTOR),78));
+$('start-fig').innerHTML=img(U(heroSVG(0)),110)+img(U(MENTOR),90)+img(U(monSVG(1)),110);
+$('win-art').innerHTML=MEDAL+img(U(heroSVG(2)),130);
+function hud(){$('hearts').textContent='❤️'.repeat(3-run.hits)+'🖤'.repeat(run.hits);$('run-prog').style.width=Math.min(100,run.dist/run.gate*100)+'%';$('en-bar').style.width=run.en+'%'}
+function overlay(t,p,b){$('ov-t').textContent=t;$('ov-p').textContent=p;$('ov-btn').textContent=b;$('run-ov').style.display='flex'}
+function resetRun(){
+  cancelAnimationFrame(raf);
+  const cs=getComputedStyle(document.documentElement);col={a:cs.getPropertyValue('--bg1').trim()||'#e8f6ff',b:cs.getPropertyValue('--bg2').trim()||'#e9ffe9',acc:cs.getPropertyValue('--accent').trim()||'#0f9d8a'};
+  run={dist:0,py:G,vy:0,hits:0,inv:0,t:0,obs:[],over:false,started:false,last:0,gate:GOAL+260,gap:80,sprint:false,en:100,phase:'run',hx:PX,mx:0,gx:0,door:0,bump:0};
+  let x=520;while(x<GOAL-120){run.obs.push({x,k:Math.random()<.5?0:1});x+=250+Math.random()*190}
+  $('ov-btn').style.display='';$('run-ov').style.display='none';hud();draw()}
+function startRun(){$('ov-btn').style.display='';$('run-ov').style.display='none';run.started=true;run.last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function jump(){if(!run.started||run.over||run.phase!=='run')return;if(run.py>=G-1){run.vy=-10.5;beep(520,.1,'square',.06)}}
+function sprint(v){run.sprint=v;$('sprint-btn').classList.toggle('on',v)}
+function loop(ts){if(run.over)return;const dt=Math.min(2,(ts-(run.last||ts))/16.67);run.last=ts;update(dt);if(!run.over){draw();raf=requestAnimationFrame(loop)}}
+function update(dt){
+  run.t+=dt;
+  if(run.phase==='run'){
+    const b=run.sprint&&run.en>0;
+    run.dist+=(b?6.6:4)*dt;run.en=b?Math.max(0,run.en-1.1*dt):Math.min(100,run.en+.35*dt);
+    run.gap=Math.min(95,run.gap+(b?.28:-.05)*dt);
+    run.vy+=.62*dt;run.py+=run.vy*dt;if(run.py>=G){run.py=G;run.vy=0}
+    if(run.inv>0)run.inv-=dt;
+    else for(const o of run.obs){if(!o.hit&&Math.abs(o.x-run.dist)<18&&run.py>G-24){o.hit=1;run.hits++;run.gap-=14;run.inv=60;no();break}}
+    hud();
+    if(run.hits>=3||run.gap<=34){endRun(false);return}
+    const gx=run.gate-run.dist+PX;
+    if(gx<=PX+34){run.phase='pass';run.gx=gx;run.mx=PX-run.gap;run.py=G;run.vy=0}
+  }else if(run.phase==='pass'){
+    run.hx+=3.2*dt;run.mx=Math.min(run.mx+3.4*dt,run.gx-52);
+    if(run.hx>=run.gx)run.phase='close'
+  }else{
+    run.mx=Math.min(run.mx+3*dt,run.gx-50);run.door=Math.min(1,run.door+.03*dt);
+    if(run.door>=1){run.bump+=dt;if(run.bump>55)endRun(true)}
+  }}
+function draw(){
+  cx.clearRect(0,0,W,H);cx.direction='ltr';
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col.a);g.addColorStop(1,col.b);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.globalAlpha=.25;cx.fillStyle=col.acc;for(let i=0;i<8;i++){const x=(((i*97-run.dist*.3)%W)+W)%W;cx.beginPath();cx.arc(x,30+(i*53)%110,10+(i%3)*6,0,6.28);cx.fill()}cx.globalAlpha=1;
+  cx.fillStyle=col.acc;cx.fillRect(0,G+3,W,4);cx.textAlign='center';
+  for(const o of run.obs){const sx=o.x-run.dist+PX;if(sx<-30||sx>W+30)continue;
+    if(o.k){cx.fillStyle='#e0453a';cx.beginPath();cx.moveTo(sx-16,G+3);cx.lineTo(sx-8,G-24);cx.lineTo(sx,G+3);cx.lineTo(sx+8,G-24);cx.lineTo(sx+16,G+3);cx.fill()}
+    else{cx.fillStyle='#7a8696';cx.beginPath();cx.ellipse(sx,G-8,17,13,0,0,7);cx.fill();cx.fillStyle='#ffffff55';cx.beginPath();cx.ellipse(sx-5,G-13,6,4,0,0,7);cx.fill()}}
+  const gx=run.phase==='run'?run.gate-run.dist+PX:run.gx,gt=G+6-100;
+  if(gx<W+60){cx.fillStyle='#0a3d3a';cx.beginPath();cx.moveTo(gx-34,G+6);cx.lineTo(gx-34,gt+34);cx.arc(gx,gt+34,34,Math.PI,0);cx.lineTo(gx+34,G+6);cx.fill();
+    const gl=cx.createRadialGradient(gx,G-30,4,gx,G-30,44);gl.addColorStop(0,'#7dffd4');gl.addColorStop(1,'#0a3d3a00');cx.fillStyle=gl;cx.fillRect(gx-34,gt,68,106)}
+  const hx=run.phase==='run'?PX:run.hx,mx=run.phase==='run'?PX-run.gap:run.mx,air=run.py<G-2;
+  const mb=Math.sin(run.t/3)*3+(run.bump>0?Math.sin(run.bump)*4:0);
+  cx.drawImage(monImg[Math.floor(run.t/8)%2],mx-36+mb,G+6-72-Math.abs(Math.sin(run.t/5))*5,72,72);
+  if(!(run.inv>0&&Math.floor(run.t/4)%2))cx.drawImage(heroImg[air?2:Math.floor(run.t/6)%2],hx-26,run.py+6-62,52,62);
+  if(gx<W+60){const lw=34*run.door;cx.fillStyle='#2b7bd8';cx.strokeStyle='#fff';cx.lineWidth=2;
+    cx.fillRect(gx-34,gt+34,lw,72);cx.fillRect(gx+34-lw,gt+34,lw,72);
+    cx.beginPath();cx.arc(gx,gt+34,34,Math.PI,0);cx.lineWidth=7;cx.strokeStyle='#19c3a3';cx.stroke();
+    cx.font='bold 11px sans-serif';cx.fillStyle='#fff';cx.fillText('بوابة الخلية',gx,gt-6);
+    if(run.bump>0){cx.font='26px serif';cx.fillText('💥',gx-30,G-40)}}}
+function endRun(win){
+  run.over=true;cancelAnimationFrame(raf);draw();hud();
+  if(win){const pts=Math.max(4,10-3*run.hits);S.puz+=pts;S.score+=pts;$('score').textContent=S.score;[523,659,784,1047].forEach((f,i)=>beep(f,.2,'triangle',.14,i*.1));
+    overlay('🚪 أغلقت البوابة في وجه الوحش!',`نجحت يا بطل (+${pts} نقطة)`,'...');$('ov-btn').style.display='none';setTimeout(enter,1800)}
+  else{[400,300,200].forEach((f,i)=>beep(f,.25,'sawtooth',.1,i*.18));overlay('الوحش أمسك بك! 😱','لا تقلق يا بطل، حاول مرة أخرى: اقفز في الوقت المناسب واستخدم الجري السريع.','إعادة المحاولة 🔄')}}
+function countdown(){let n=3;$('ov-btn').style.display='none';const tk=()=>{if(n>0){overlay('⏳ '+n,'استعد! الوحش يقترب...','');beep(600,.1)}else{clearInterval(t);beep(900,.2);startRun()}n--};const t=setInterval(tk,800);tk()}
+$('ov-btn').onclick=()=>{resetRun();countdown()};
+$('start-btn').onclick=()=>{beep(700,.1);resetRun();show('s-run');countdown()};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+$('jump-btn').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+const sb=$('sprint-btn');sb.addEventListener('pointerdown',e=>{e.preventDefault();sprint(true)});['pointerup','pointerleave','pointercancel'].forEach(n=>sb.addEventListener(n,()=>sprint(false)));
+addEventListener('keydown',e=>{if(!$('s-run').classList.contains('active'))return;if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();jump()}if(e.code==='ArrowRight'||e.code==='ShiftLeft')sprint(true)});
+addEventListener('keyup',e=>{if(e.code==='ArrowRight'||e.code==='ShiftLeft')sprint(false)});
+function enter(){$('ov-btn').style.display='';show('s-enter');$('e-say').textContent='أحسنت يا بطل! أغلقنا البوابة في وجه الوحش بسلام. أنا الكابتن ميكرو، هيا بنا نبدأ البناء!'}
+$('enter-go').onclick=()=>{show('s-puzzle');startStage(0)};
+S.score=0;S.puz=0;resetRun();
+
+/* ---------- 2) Puzzle ---------- */
+// id, accept, stage, geometry, radius, border, fill, emoji, z
+const SLOTS=[
+ ['wall','wall',2,'inset:0','26px','#a5783a','#c8a46a66','',1],
+ ['mem','mem',2,'inset:4%','22px','#e0609a','#ff9ec466','',2],
+ ['cyto','cyto',1,'inset:9%','18px','#2bbf94','#7fe3c255','',3],
+ ['nucleus','nucleus',0,'left:33%;top:28%;width:34%;height:34%','50%','#3b6fe0','#5b8cff88','',4],
+ ['chromo','chromo',0,'left:41%;top:36%;width:18%;height:18%','50%','#a23be0','#b05bff99','🧬',5],
+ ['mito','mito',1,'left:12%;top:66%;width:25%;height:16%','50%','#e07a10','#ff9a2e99','🟠',5],
+ ['chloro1','chloro',3,'left:66%;top:15%;width:19%;height:14%','50%','#1fa357','#3ddc84aa','🟢',5],
+ ['chloro2','chloro',3,'left:68%;top:67%;width:19%;height:14%','50%','#1fa357','#3ddc84aa','🟢',5],
+ ['food','food',1,'left:39%;top:72%;width:12%;height:10%','12px','#d63b3b','#ff6b6b88','🍎',5],
+ ['oxy','oxy',1,'left:53%;top:72%;width:12%;height:10%','12px','#3b9bd6','#7fd0ff88','🫧',5],
+ ['sun','sun',3,'left:30%;top:11%;width:12%;height:10%','12px','#e0a800','#ffe06688','☀️',5],
+ ['h2o','h2o',3,'left:43%;top:11%;width:12%;height:10%','12px','#3b9bd6','#7fd0ff88','💧',5],
+ ['co2','co2',3,'left:56%;top:11%;width:12%;height:10%','12px','#6b6b6b','#bdbdbd88','💨',5]];
+const INFO={
+ nucleus:['🔵','النواة','أحسنت! النواة هي مركز السيطرة والتحكم، توجّه كل أنشطة الخلية.','في مركز الخلية'],
+ chromo:['🧬','الكروموسومات','رائع! الكروموسومات داخل النواة تحمل الصفات الوراثية وتنقلها من جيل إلى جيل.','داخل النواة'],
+ cyto:['💧','السيتوبلازم','ممتاز! السيتوبلازم سائل هلامي يملأ الخلية وتسبح فيه العضيات.','يملأ مساحة الخلية الداخلية'],
+ mito:['🟠','الميتوكوندريا','عظيم! الميتوكوندريا محطة الطاقة، تحرق الغذاء مع الأكسجين لتنتج الطاقة.','داخل السيتوبلازم قرب الحافة'],
+ mem:['⭕','الغشاء الخلوي','أحسنت! الغشاء الخلوي يحيط بالخلية ويحميها وينظّم دخول المواد وخروجها.','يحيط بالسيتوبلازم مباشرة'],
+ wall:['🧱','الجدار الخلوي','رائع! الجدار الخلوي موجود في الخلية النباتية فقط، يعطيها الشكل الثابت والدعم.','الطبقة الخارجية الأبعد'],
+ chloro:['🟢','بلاستيدة خضراء','ممتاز! البلاستيدات الخضراء تحتوي الكلوروفيل وتصنع الغذاء بالبناء الضوئي.','داخل السيتوبلازم قرب الأطراف']};
+Object.assign(INFO,{
+ food:['🍎','غذاء','جيد! الغذاء (الجلوكوز) أحد مدخلات الميتوكوندريا لتوليد الطاقة.','بجوار الميتوكوندريا'],
+ oxy:['🫧','أكسجين','ممتاز! الأكسجين يتحد مع الغذاء داخل الميتوكوندريا فتتولد الطاقة ⚡','بجوار الميتوكوندريا'],
+ sun:['☀️','ضوء الشمس','ضوء الشمس هو مصدر الطاقة في البناء الضوئي.','في أعلى الخلية'],
+ h2o:['💧','ماء','الماء مادة أساسية يمتصها النبات لصنع الغذاء.','في أعلى الخلية'],
+ co2:['💨','ثاني أكسيد الكربون','النبات يأخذ ثاني أكسيد الكربون من الهواء ليصنع غذاءه.','في أعلى الخلية']});
+const STAGES=[
+ {t:'النواة (مركز التحكم والوراثة)',say:'المستوى الأول! ركّب النواة في مركز الخلية، ثم اربطها بالكروموسومات المسؤولة عن نقل الصفات الوراثية.',pcs:['nucleus','chromo'],done:'النواة تتحكم في الخلية والكروموسومات تنقل الوراثة.'},
+ {t:'السيتوبلازم (سائل الحياة) والميتوكوندريا',say:'المستوى الثاني! أضف السيتوبلازم ليملأ الخلية، ثبّت الميتوكوندريا داخله، ثم زوّدها بالغذاء والأكسجين لتولّد الطاقة.',pcs:['cyto','mito','food','oxy'],done:'تثبّتت الميتوكوندريا في السيتوبلازم وبدأت توليد الطاقة ⚡'},
+ {t:'الغشاء والجدار الخلوي (دروع الحماية والدعم)',say:'المستوى الثالث! ركّب الغشاء الخلوي المحيط بالخلية، ثم الجدار الخلوي الذي يدعمها (في الخلية النباتية).',pcs:['mem','wall'],done:'الغشاء يحمي الخلية والجدار يعطيها الشكل والدعم 🛡️'},
+ {t:'البلاستيدات الخضراء (مصانع الغذاء)',say:'المستوى الرابع (للخلية النباتية فقط)! ركّب البلاستيدتين، ثم اجمع عناصر الغذاء: الشمس والماء وثاني أكسيد الكربون.',pcs:['chloro','chloro','sun','h2o','co2'],done:'اكتملت الخلية النباتية! قارن بالجدول، وستنتقل للاختبار تلقائيًا 🌿'}];
+let quizTimer;
+
+function buildBoard(){
+  const b=$('board');b.innerHTML='';
+  SLOTS.forEach(([id,acc,st,geo,r,c,f,em,z])=>{const d=document.createElement('div');d.className='slot'+({wall:' big top',mem:' big btm',cyto:' big tl',nucleus:' lg'}[id]||'');d.id='sl-'+id;d.dataset.accept=acc;d.dataset.stage=st;d.dataset.em=em;d.innerHTML='<span class="g">'+INFO[acc][0]+'</span>';
+    d.style.cssText=`${geo};border-radius:${r};--c:${c};--f:${f};z-index:${z}`;b.appendChild(d)})}
+function say(t,bad){const b=$('say');b.textContent=t;b.classList.toggle('bad',!!bad)}
+function startStage(n){
+  S.stage=n;S.mist=0;hintN={};$('next-stage').style.display='none';$('compare').style.display='none';$('to-quiz').style.display='none';clearTimeout(quizTimer);
+  if(n===0){buildBoard()}
+  $('stage-t').textContent=`المستوى ${n+1} / 4`;$('prog').style.width=(n/5*100)+'%';$('stage-name').textContent=STAGES[n].t;
+  document.querySelectorAll('.slot').forEach(s=>{if(+s.dataset.stage<=n)s.classList.add('show')});
+  say(STAGES[n].say);
+  const tr=$('tray');tr.innerHTML='';
+  STAGES[n].pcs.forEach(id=>{const c=document.createElement('div');c.className='chip';c.dataset.id=id;c.style.setProperty('--c',(SLOTS.find(r=>r[1]===id)||[])[5]);c.innerHTML='<span class="ic">'+INFO[id][0]+'</span><span>'+INFO[id][1]+'</span>';tr.appendChild(c);drag(c)})}
+function drag(el){
+  let sx,sy,tx=0,ty=0,lx=0,on=false,rt;
+  el.addEventListener('pointerdown',e=>{if(el.classList.contains('fly'))return;on=true;el.setPointerCapture(e.pointerId);sx=lx=e.clientX;sy=e.clientY;tx=ty=0;el.classList.add('drag');el.classList.remove('back')});
+  el.addEventListener('pointermove',e=>{if(!on)return;tx=e.clientX-sx;ty=e.clientY-sy;el.style.transform=`translate(${tx}px,${ty}px)`;
+    el.style.rotate=Math.max(-12,Math.min(12,(e.clientX-lx)*1.4))+'deg';lx=e.clientX;clearTimeout(rt);rt=setTimeout(()=>el.style.rotate='0deg',90);
+    const m=target(el,e);document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('hover',s===m))});
+  const end=e=>{if(!on)return;on=false;clearTimeout(rt);const r=el.getBoundingClientRect();el.classList.remove('drag');el.style.rotate='';
+    document.querySelectorAll('.slot').forEach(s=>s.classList.remove('hover'));
+    const els=document.elementsFromPoint(e.clientX,e.clientY),m=target(el,e);
+    if(m){const q=m.getBoundingClientRect();el.classList.add('fly');
+      el.style.transform=`translate(${tx+q.left+q.width/2-(r.left+r.width/2)}px,${ty+q.top+q.height/2-(r.top+r.height/2)}px)`;el.style.scale='.35';el.style.opacity='.3';
+      setTimeout(()=>fill(m,el),280)}
+    else{el.classList.add('back');el.style.transform='';if(els.includes($('board'))){S.mist++;wrongDrop(el,els)}}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function target(el,e){
+  const f=document.elementsFromPoint(e.clientX,e.clientY).find(s=>s.classList&&s.classList.contains('slot')&&s.classList.contains('show')&&!s.classList.contains('on')&&s.dataset.accept===el.dataset.id);
+  if(f)return f;let best=null,bd=1e9;
+  document.querySelectorAll('.slot.show:not(.on)').forEach(s=>{if(s.dataset.accept!==el.dataset.id||s.classList.contains('big'))return;const r=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<r.width/2+22&&d<bd){bd=d;best=s}});
+  return best}
+function fill(slot,chip){
+  slot.classList.add('on');slot.innerHTML=slot.dataset.em?'<span class="g f">'+slot.dataset.em+'</span>':'';chip.remove();ok();sparkle(slot);say(INFO[chip.dataset.id][2]);
+  if(!$('tray').children.length)finishStage()}
+function finishStage(){
+  const pts=Math.max(10,20-S.mist*2);S.puz+=pts;S.score+=pts;$('score').textContent=S.score;popScore(pts);
+  $('prog').style.width=((S.stage+1)/5*100)+'%';
+  [523,659,784].forEach((f,i)=>beep(f,.2,'triangle',.14,i*.12));
+  if(S.stage===1)document.querySelectorAll('.slot.on').forEach(x=>x.classList.add('held'));
+  say(`🎉 اجتزت المستوى ${S.stage+1} (+${pts} نقطة${S.mist?`، أخطاء: ${S.mist}`:'، بلا أخطاء!'}). ${STAGES[S.stage].done}`);
+  if(S.stage<3){$('next-stage').style.display='inline-block'}
+  else{$('compare').style.display='block';$('to-quiz').style.display='inline-block';$('compare').scrollIntoView({behavior:'smooth'});quizTimer=setTimeout(startQuiz,14000)}}
+$('to-quiz').onclick=()=>startQuiz();
+$('next-stage').onclick=()=>startStage(S.stage+1);
+
+/* ---------- interactive hints ---------- */
+const ROLE={nucleus:'عقل الخلية ومركز التحكم',chromo:'الحاملة للصفات الوراثية',cyto:'السائل الهلامي الذي يملأ الخلية',mito:'محطة الطاقة',food:'وقود الميتوكوندريا',oxy:'الغاز الذي يشعل الوقود لتنتج الطاقة',mem:'الجلد الرقيق الذي يحمي الخلية',wall:'الدرع الصلب الذي يدعم الخلية النباتية',chloro:'مصنع الغذاء في النبات',sun:'مصدر طاقة البناء الضوئي',h2o:'مادة يصنع منها النبات غذاءه',co2:'غاز يأخذه النبات من الهواء ليصنع غذاءه'};
+const WHY={
+ nucleus:'النواة هي «عقل الخلية»، والعقل يكون دائمًا في المنتصف ليحميه كل ما حوله. جرّب سحبها إلى مركز الخلية!',
+ chromo:'الكروموسومات كنز الصفات الوراثية، والكنز يُحفظ في مكان آمن: داخل النواة. اسحبها إلى الدائرة الزرقاء في المنتصف!',
+ cyto:'السيتوبلازم يملأ كل الفراغ داخل الخلية حول العضيات، فمكانه المساحة الكبيرة التي تملأ الخلية، وليس في المركز.',
+ mito:'الميتوكوندريا تسبح داخل السيتوبلازم، والمركز محجوز للنواة. جرّبها في الإطار البرتقالي قرب الحافة السفلية.',
+ food:'الغذاء وقود الميتوكوندريا، فيجب أن يكون بجوارها. اسحبه إلى الخانة الحمراء بجانب محطة الطاقة.',
+ oxy:'الأكسجين يشعل الوقود داخل الميتوكوندريا فتتولد الطاقة. ضعه في الخانة الزرقاء بجانبها.',
+ mem:'الغشاء الخلوي يلفّ الخلية مثل جلد رقيق يحميها ويتحكم فيما يدخل ويخرج، فمكانه الإطار الوردي الذي يحيط بالسيتوبلازم.',
+ wall:'الجدار الخلوي درع صلب للخلية النباتية فقط، يحيط بالغشاء من الخارج، فمكانه الإطار البني الأبعد.',
+ chloro:'البلاستيدات الخضراء تسبح في السيتوبلازم قرب الأطراف حيث يصل الضوء. جرّبها في إحدى الخانتين الخضراوين.',
+ sun:'ضوء الشمس يشغّل مصنع الغذاء، فضعه في الخانة الصفراء أعلى الخلية قرب البلاستيدات.',
+ h2o:'النبات يمتص الماء ليصنع غذاءه، فمكانه الخانة الزرقاء الصغيرة أعلى الخلية.',
+ co2:'غاز ثاني أكسيد الكربون يأتي من الهواء إلى مصنع الغذاء، فمكانه الخانة الرمادية أعلى الخلية.'};
+const TITLES=['فكّر يا بطل! 💡','قريب جدًا! جرّب مرة أخرى 🌟','لا بأس، التعلم بالمحاولة! 🚀','ركّز معي يا بطل! 🔍'];
+const MENTOR_HINT=MENTOR.replace('</svg>','<circle cx="88" cy="14" r="9" fill="#ffd54a" stroke="#e0a800" stroke-width="2"/><path d="M84 13l4 4 4-7" stroke="#fff" stroke-width="2" fill="none"/></svg>');
+let hintN={},hintFor=null;
+const nm=x=>INFO[x][1];
+function showHint(o){
+  $('hint').className='hint show '+(o.kind||'bad');$('hint-bot').innerHTML=img(U(MENTOR_HINT),90);
+  $('hint-t').textContent=o.title;$('hint-p1').textContent=o.p1||'';$('hint-p2').textContent=o.p2||'';
+  $('hint-go').textContent=o.go||'';$('hint-go').style.display=o.go?'block':'none';$('hint-ok').textContent=o.btn||'فهمت ✅';hintFor=o.target||null}
+function closeHint(){
+  if(!$('hint').classList.contains('show'))return;$('hint').classList.remove('show');
+  if(hintFor){const {id,ms}=hintFor;hintFor=null;
+    document.querySelectorAll('.slot.show:not(.on)').forEach(x=>{if(x.dataset.accept===id){x.classList.add('target');setTimeout(()=>x.classList.remove('target'),ms)}});
+    const c=[...$('tray').children].find(c=>c.dataset.id===id);if(c){c.classList.add('glow');setTimeout(()=>c.classList.remove('glow'),ms)}
+    beep(784,.12,'sine',.12);beep(988,.2,'sine',.12,.12)}}
+$('hint-ok').onclick=closeHint;$('hint').addEventListener('click',e=>{if(e.target===$('hint'))closeHint()});
+function wrongDrop(el,els){
+  const id=el.dataset.id,n=hintN[id]=(hintN[id]||0)+1;
+  el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),900);
+  $('board').classList.add('flash');setTimeout(()=>$('board').classList.remove('flash'),800);
+  const z=els.find(x=>x.classList&&x.classList.contains('slot')&&x.classList.contains('show')),zn=z&&z.dataset.accept;
+  if(z){z.classList.add('bad');setTimeout(()=>z.classList.remove('bad'),800)}
+  no();setTimeout(()=>beep(220,.25,'sawtooth',.1),170);
+  document.querySelectorAll('#s-puzzle .avatar').forEach(a=>{a.classList.add('alert');setTimeout(()=>a.classList.remove('alert'),1400)});
+  say('ليس هنا يا بطل! اقرأ تلميح الكابتن ميكرو 👀',true);
+  const p1=!zn?`«${nm(id)}» لا تُترك في أي مكان! لكل جزء في الخلية مكان محدد يناسب وظيفته.`
+   :zn===id?'هذه الخانة مشغولة بالفعل ✅ ابحث عن خانة فارغة أخرى.'
+   :`أفلتَّ «${nm(id)}» في خانة «${nm(zn)}». «${nm(zn)}» هي ${ROLE[zn]}، أما «${nm(id)}» فهي ${ROLE[id]}، لذلك مكانهما مختلف.`;
+  setTimeout(()=>showHint({kind:'bad',title:n>=3?'سأريك المكان بالضبط! 🎯':n===2?'ساعدتك قليلًا! 🤝':TITLES[Math.floor(Math.random()*TITLES.length)],
+    p1,p2:WHY[id],go:'🎯 بعد الإغلاق سيومض المكان الصحيح باللون الأخضر ✨',target:{id,ms:n>=3?9000:4500}}),450)}
+$('board').addEventListener('click',e=>{
+  const z=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('slot')&&x.classList.contains('show'));
+  if(!z)return;const a=z.dataset.accept,done=z.classList.contains('on');
+  showHint(done?{kind:'info',title:`✅ «${nm(a)}»`,p1:ROLE[a].replace(/^./,c=>c),p2:INFO[a][2].replace(/^[^!]*!\s*/,''),btn:'حسنًا 👍'}
+   :{kind:'info',title:`📍 هذه خانة «${nm(a)}»`,p1:`«${nm(a)}» هي ${ROLE[a]}.`,p2:WHY[a],go:'👇 اسحب بطاقتها من الأسفل إلى هنا',btn:'حسنًا 👍'})});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeHint()});
+
+/* ---------- 3) Quiz ---------- */
+const QS=[
+ ['ما وظيفة النواة في الخلية؟',['مركز التحكم وتوجيه أنشطة الخلية','صنع الغذاء','حماية الخلية من الخارج'],0,'النواة هي مركز التحكم: توجّه كل أنشطة الخلية وتحمل الكروموسومات الوراثية. أما صنع الغذاء فمن عمل البلاستيدات، والحماية من عمل الغشاء والجدار.'],
+ ['ما الذي يملأ الخلية وتسبح فيه العضيات؟',['الكروموسومات','السيتوبلازم','الجدار الخلوي'],1,'السيتوبلازم سائل هلامي يملأ الخلية وتسبح فيه العضيات. الكروموسومات توجد داخل النواة، والجدار الخلوي يحيط بالخلية من الخارج.'],
+ ['ما العضية التي تُعد محطة الطاقة في الخلية؟',['البلاستيدات الخضراء','النواة','الميتوكوندريا'],2,'الميتوكوندريا هي محطة الطاقة: تحرق الغذاء مع الأكسجين لتنتج الطاقة. البلاستيدات تصنع الغذاء، والنواة تتحكم في الخلية.'],
+ ['ما وظيفة الغشاء الخلوي؟',['يحيط بالخلية وينظّم دخول المواد وخروجها','يصنع الغذاء بالضوء','يحمل الصفات الوراثية'],0,'الغشاء الخلوي يحيط بالخلية ويحميها وينظّم ما يدخلها وما يخرج منها. صنع الغذاء من عمل البلاستيدات، والصفات الوراثية في الكروموسومات.'],
+ ['ما العضية المسؤولة عن صنع الغذاء في الخلية النباتية؟',['الميتوكوندريا','السيتوبلازم','البلاستيدات الخضراء'],2,'البلاستيدات الخضراء تحتوي الكلوروفيل وتصنع الغذاء بالبناء الضوئي (ضوء الشمس + ماء + ثاني أكسيد الكربون). الميتوكوندريا تولّد الطاقة فقط.']];
+let qi=0,qok=0;
+function startQuiz(){clearTimeout(quizTimer);qi=0;qok=0;$('q-fail').style.display='none';$('q-fb').style.display='none';show('s-quiz');ask()}
+function ask(){
+  const [q,o,a,e]=QS[qi];$('q-n').textContent=`${qi+1} / 5`;$('q-text').textContent=q;$('q-fb').style.display='none';const box=$('q-opts');box.innerHTML='';
+  shuffle(o.map((t,i)=>[t,i===a])).forEach(([t,right])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.dataset.right=right?'1':'0';
+    b.onclick=()=>{box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.right==='1')x.classList.add('ok')});
+      const fb=$('q-fb');fb.style.borderColor=right?'var(--good)':'var(--bad)';
+      if(right){qok++;ok();$('q-say').textContent='إجابة صحيحة! 👏';$('q-fb-t').textContent='✅ أحسنت! إجابة صحيحة'}
+      else{b.classList.add('no');no();$('q-say').textContent='لا بأس يا بطل، تعلّم المعلومة الصحيحة 💡';$('q-fb-t').textContent='❌ ليست الإجابة الصحيحة. الصحيح: '+o[a]}
+      $('q-fb-p').textContent=e;$('q-next').textContent=qi<4?'السؤال التالي ➡️':'إنهاء الاختبار 🏁';fb.style.display='block';fb.scrollIntoView({behavior:'smooth',block:'nearest'})};
+    box.appendChild(b)})}
+$('q-next').onclick=()=>{if(++qi<5)ask();else endQuiz()};
+function endQuiz(){
+  if(qok>=3){S.qs=qok*10;victory()}
+  else{$('q-fb').style.display='none';$('q-opts').innerHTML='';$('q-text').textContent='انتهى الاختبار';$('q-got').textContent=qok+' من 5';$('q-fail').style.display='block'}}
+$('q-retry').onclick=startQuiz;
+
+/* ---------- 4) Victory ---------- */
+function victory(){
+  const t=S.puz+S.qs;show('s-win');$('total').textContent=t;
+  const n=t>=120?3:t>=90?2:1;$('stars').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);
+  $('grade').textContent=n===3?'ممتاز':n===2?'جيد جدًا':'جيد';
+  [523,659,784,1047].forEach((f,i)=>beep(f,.3,'triangle',.16,i*.15));fireworks()}
+$('again').onclick=()=>{S.score=0;S.puz=0;S.qs=0;$('score').textContent=0;resetRun();show('s-start')};
+function fireworks(){
+  const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let P=[],t=0;
+  const burst=()=>{const cx=Math.random()*c.width,cy=Math.random()*c.height*.6+40,h=Math.random()*360;for(let i=0;i<55;i++){const a=Math.random()*6.28,s=Math.random()*5+1;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70,h})}};
+  (function loop(){if(!$('s-win').classList.contains('active')){x.clearRect(0,0,c.width,c.height);return}
+    x.clearRect(0,0,c.width,c.height);if(t++%22===0)burst();
+    P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l--;x.fillStyle=`hsla(${p.h},100%,60%,${p.l/70})`;x.beginPath();x.arc(p.x,p.y,2.6,0,6.28);x.fill()});
+    requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
